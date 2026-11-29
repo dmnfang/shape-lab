@@ -42,16 +42,8 @@
         <span class="launch-btn">Play</span>
       </a>
 
-      <a class="game-card" data-game="shape-attack" href="apps/shape-talk/index.html?mode=attack">
-        <div class="game-art" aria-hidden="true"><div class="art-talk" id="artAttack"></div></div>
-        <div class="game-text">
-          <h2 class="game-title">Shape Attack</h2>
-          <p class="game-desc">Race through the "What do you want?" chain with colored shapes. Fastest team wins.</p>
-        </div>
-        <span class="launch-btn">Play</span>
-      </a>
 
-      <a class="game-card" data-game="shape-rally" href="apps/shape-talk/index.html?mode=rally">
+      <a class="game-card" data-game="shape-rally" href="apps/shape-rally/index.html">
         <div class="game-art" aria-hidden="true"><div class="art-talk" id="artRally"></div></div>
         <div class="game-text">
           <h2 class="game-title">Shape Rally</h2>
@@ -72,7 +64,6 @@
       [['square', 'var(--sky-500)'], ['circle', 'var(--leaf-500)'], ['', ''], ['', '']].map(([s, c]) =>
         `<div class="slot">${s ? `<span style="color:${c}">${shapeSVG(s)}</span>` : ''}</div>`).join('') + '</div>';
     const bubble = (who, svg) => `<div class="bubble ${who}">${svg}</div>`;
-    document.getElementById('artAttack').innerHTML = `<div class="pill">0:42</div><div class="duo"><span style="color:var(--coral-500)">${shapeSVG('star')}</span><span style="color:var(--sky-500)">${shapeSVG('heart')}</span><span style="color:var(--leaf-500)">${shapeSVG('triangle')}</span></div>`;
     document.getElementById('artRally').innerHTML = bubble('l', `<span style="color:var(--sun-500)">${shapeSVG('circle')}</span><span style="color:var(--sun-500)">${shapeSVG('circle')}</span>`) + bubble('r', `<span style="color:var(--grape-500)">${shapeSVG('diamond')}</span>`);
     initCore({ tool: 'shape-lab-hub', version: '1.0.0' });
     initViewport();

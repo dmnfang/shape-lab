@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F2E9">
+  <title>Shape Rally</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=4">
+  <link rel="stylesheet" href="./rally.css?v=1">
+</head>
+<body data-game="shape-rally">
+  <main id="settingsScreen" class="app-shell screen">
+    <header class="app-header">
+      <div class="header-left"><a class="icon-btn" href="../../index.html" data-icon="house" aria-label="Shape Lab home" title="Shape Lab home"></a><h1 class="brand-name">Shape Rally</h1></div>
+      <div class="header-actions"><button id="fs1" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen"></button></div>
+    </header>
+    <div class="setup-body"><section class="setup-panel">
+      <h2 class="panel-title">Rally settings</h2>
+      <div id="settingsBody" class="settings-scroll"></div>
+      <button id="startBtn" class="launch-btn" type="button">Start</button>
+    </section></div>
+  </main>
+
+  <main id="playScreen" class="app-shell screen" hidden>
+    <header class="app-header">
+      <div class="header-left"><a class="icon-btn" href="../../index.html" data-icon="house" aria-label="Shape Lab home"></a><h1 class="brand-name" id="playTitle"></h1><div id="pips" class="pips"></div></div>
+      <div class="header-actions">
+        <button id="timerBtn" class="header-btn header-btn--accent" type="button"><span data-icon="play"></span>Start</button>
+        <button id="gearBtn" class="icon-btn" type="button" data-icon="gear" aria-label="Settings" title="Settings"></button>
+        <button id="fs2" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen"></button>
+      </div>
+    </header>
+    <div class="play-main">
+      <section class="panel panel--card script-panel" id="script"></section>
+      <section class="panel panel--card visual-panel"><div class="pic" id="pic"></div></section>
+    </div>
+    <div class="go-bar"><div class="timer-box" id="clock">0:00</div><div class="score-box" id="scoreBox">0</div><button id="pointBtn" class="big-btn" type="button" disabled>+1 point</button></div>
+  </main>
+
+  <main id="finishScreen" class="app-shell screen" hidden>
+    <header class="app-header">
+      <div class="header-left"><a class="icon-btn" href="../../index.html" data-icon="house" aria-label="Shape Lab home"></a><h1 class="brand-name" id="finTitle"></h1></div>
+      <div class="header-actions"><button id="gear2" class="icon-btn" type="button" data-icon="gear" aria-label="Settings" title="Settings"></button><button id="fs3" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen"></button></div>
+    </header>
+    <section class="panel panel--card finish-panel"><div class="wow">Time's up!</div><div class="final-time" id="finalPoints"></div><div class="collage" id="collage"></div></section>
+    <div class="go-bar" id="finBar"></div>
+  </main>
+
+  <main id="scoresScreen" class="app-shell screen" hidden>
+    <header class="app-header">
+      <div class="header-left"><a class="icon-btn" href="../../index.html" data-icon="house" aria-label="Shape Lab home"></a><h1 class="brand-name">Scoreboard</h1></div>
+      <div class="header-actions"><button id="gear3" class="icon-btn" type="button" data-icon="gear" aria-label="Settings" title="Settings"></button><button id="fs4" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen"></button></div>
+    </header>
+    <section class="panel panel--card scores-panel"><ol id="ranking" class="ranking"></ol></section>
+    <div class="go-bar" id="scoreBar"></div>
+  </main>
+  <script type="module" src="./rally.js?v=1"></script>
+</body>
+</html>

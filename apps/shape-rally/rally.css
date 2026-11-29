@@ -1,0 +1,62 @@
+/* rally.css: Shape Rally. Requires tokens.css + base.css. Settings follow the restaurant app's pattern. */
+.screen { padding: 20px; gap: 12px; }
+.header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.header-btn { height: 40px; padding: 0 16px; border-radius: var(--r-md); background: var(--surface-panel); color: var(--text-primary); font-size: 16px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.header-btn .icon { width: 20px; height: 20px; }
+.header-btn--accent { background: var(--accent); }
+.icon-btn.armed { background: var(--coral-100); color: var(--coral-900); }
+
+/* settings: one panel, scrolls only if the screen is very short */
+.setup-body { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+.setup-panel { flex: 1; min-width: 0; min-height: 0; background: var(--surface-card); border: 2px solid var(--stroke-default); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.panel-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
+.settings-scroll { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 24px; }
+.settings-block { display: flex; flex-direction: column; gap: 12px; }
+.setup-panel .launch-btn { height: 64px; border-radius: var(--r-md); font-family: var(--font-display); font-size: 32px; font-weight: 700; }
+
+/* the conversation, aligned to the top */
+.play-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--side-panel-width)); gap: 12px; }
+.script-panel { justify-content: flex-start; gap: clamp(14px, 3vh, 36px); padding: clamp(16px, 3vw, 40px); }
+.line { display: flex; align-items: center; gap: 16px; }
+.avatar { flex: 0 0 auto; width: clamp(44px, 7vh, 68px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font: 700 clamp(20px, 3.4vh, 32px) var(--font-card); }
+.avatar.asker { background: var(--accent); color: var(--text-primary); }
+.avatar.replier { background: var(--sand-900); color: var(--sand-0); }
+.say { font-size: clamp(24px, 4.4vh, 54px); font-weight: 800; line-height: 1.15; }
+.picked { color: var(--accent-strong); }
+.visual-panel { padding: 16px; }
+.pic { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+.one { width: min(78cqw, 78cqh); height: min(78cqw, 78cqh); }
+.one svg, .tile svg { display: block; width: 100%; height: 100%; }
+.arrange { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+.tile { position: absolute; }
+
+/* clock, score and the big button never change size as the numbers change */
+.go-bar { flex: 0 0 auto; display: flex; gap: 12px; }
+.timer-box, .score-box { flex: none; width: clamp(170px, 20vw, 240px); height: clamp(64px, 11vh, 96px); display: flex; align-items: center; justify-content: center; background: var(--surface-card); border: 2px solid var(--stroke-default); border-radius: var(--r-md); font-family: var(--font-display); font-size: clamp(32px, 4.8vh, 40px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+.score-box { width: clamp(90px, 10vw, 130px); color: var(--accent-strong); font-size: clamp(32px, 5.6vh, 48px); }
+.timer-box.low { color: var(--coral-500); }
+.big-btn { flex: 1; min-width: 0; height: clamp(64px, 11vh, 96px); border-radius: var(--r-md); background: var(--accent); color: var(--text-primary); font-family: var(--font-display); font-size: clamp(24px, 4vh, 32px); font-weight: 700; }
+.big-btn.secondary { background: var(--surface-panel); color: var(--text-secondary); }
+.big-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.finish-panel { flex: 1; min-height: 0; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.wow { font-family: var(--font-display); font-size: clamp(28px, 5vh, 48px); font-weight: 600; }
+.final-time { font: 700 clamp(48px, 10vh, 100px) var(--font-card); color: var(--accent-strong); line-height: 1; }
+.collage { flex: 1; min-height: 0; width: 100%; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 6px; overflow: hidden; }
+.collage .cell { transform: rotate(var(--rot, 0deg)); animation: pop 0.3s ease-out backwards; }
+.collage svg { display: block; width: 100%; height: 100%; }
+@keyframes pop { from { opacity: 0; transform: scale(0.6) rotate(var(--rot, 0deg)); } }
+
+.scores-panel { flex: 1; min-height: 0; overflow: auto; }
+.ranking { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ranking li { display: grid; grid-template-columns: 48px 1fr auto auto; align-items: center; gap: 16px; padding: 12px 20px; border-radius: var(--r-md); border: 2px solid var(--stroke-default); background: var(--surface-card); font-family: var(--font-display); font-size: clamp(22px, 3.4vh, 30px); font-weight: 700; }
+.ranking li.solo { grid-template-columns: 1fr auto; }
+.ranking li.first, .ranking li.best { border-color: var(--accent); border-width: 3px; padding: 11px 19px; background: var(--accent-subtle); color: var(--accent-strong); }
+.ranking .rank { color: var(--text-muted); }
+.ranking .before { font-family: var(--font-ui); font-size: 18px; font-weight: 700; color: var(--text-muted); }
+
+@media (max-aspect-ratio: 1/1) {
+  html, body { height: auto; min-height: var(--app-h, 100dvh); overflow: auto; }
+  .app-shell { height: auto; min-height: var(--app-h, 100dvh); overflow: visible; }
+  .play-main { grid-template-columns: 1fr; } .visual-panel { min-height: 40dvh; }
+}
